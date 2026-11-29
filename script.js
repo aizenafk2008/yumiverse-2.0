@@ -1,244 +1,186 @@
-document.addEventListener(“DOMContentLoaded”, function () {
+document.addEventListener("DOMContentLoaded", function () {
+  const searchForm = document.getElementById("exploreSearchForm");
+  const searchInput = document.getElementById("recipeSearch");
+  const categoryButtons = document.querySelectorAll(".explore-categories button");
+  const recipeGrid = document.getElementById("exploreRecipeGrid");
+  const noResults = document.getElementById("exploreNoResults");
+  const loadMoreButton = document.getElementById("loadMoreRecipes");
+  const sortSelect = document.getElementById("recipeSort");
 
-// =====================================
-// ELEMENTS
-// =====================================
-
-const searchForm = document.getElementById(“exploreSearchForm”);
-const searchInput = document.getElementById(“recipeSearch”);
-
-const categoryButtons = document.querySelectorAll(
-“.explore-categories button”
-);
-
-const recipeGrid = document.getElementById(“exploreRecipeGrid”);
-const noResults = document.getElementById(“exploreNoResults”);
-const loadMoreButton = document.getElementById(“loadMoreRecipes”);
-const sortSelect = document.getElementById(“recipeSort”);
-
-if (!recipeGrid) {
-return;
-}
-
-// FIX: Select the actual article elements used in explore.html.
-const allRecipes = Array.from(
-recipeGrid.querySelectorAll(”.explore-recipe-card”)
-);
-
-if (allRecipes.length === 0) {
-return;
-}
-
-// =====================================
-// DEMO RECIPE DATA
-// =====================================
-
-const recipeData = {
-
-"Authentic Chicken Biryani": {
-  date: "2026-11-29",
-  popularity: 95
-},
-"Creamy Garlic Pasta": {
-  date: "2026-11-27",
-  popularity: 82
-},
-"Classic Cheese Burger": {
-  date: "2026-11-25",
-  popularity: 90
-},
-"Delicious Cream Dessert": {
-  date: "2026-11-28",
-  popularity: 75
-},
-"Fresh Garden Salad": {
-  date: "2026-11-26",
-  popularity: 68
-},
-"Asian Style Grilled Platter": {
-  date: "2026-11-24",
-  popularity: 88
-}
-
-};
-
-// =====================================
-// VARIABLES
-// =====================================
-
-let activeCategory = “all”;
-let currentLimit = 6;
-
-const recipesPerLoad = 6;
-
-// =====================================
-// MAKE RECIPE CARDS CLICKABLE
-// =====================================
-
-allRecipes.forEach(function (card) {
-
-card.style.cursor = "pointer";
-card.setAttribute("role", "link");
-card.setAttribute("tabindex", "0");
-const title = card.querySelector("h3").textContent.trim();
-card.setAttribute(
-  "aria-label",
-  "View recipe: " + title
-);
-card.addEventListener("click", function () {
-  window.location.href = "recipe.html";
-});
-card.addEventListener("keydown", function (event) {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    window.location.href = "recipe.html";
+  // Stop safely on pages without the Explore recipe grid.
+  if (!recipeGrid) {
+    return;
   }
-});
 
-});
+  const allRecipes = Array.from(
+    recipeGrid.querySelectorAll(".explore-recipe-card")
+  );
 
-// =====================================
-// FILTER AND SORT RECIPES
-// =====================================
-
-function getFilteredRecipes() {
-
-const searchText = searchInput
-  ? searchInput.value.toLowerCase().trim()
-  : "";
-let recipes = allRecipes.filter(function (card) {
-  const category = card.dataset.category || "";
-  const title = card.querySelector("h3").textContent.trim();
-  const description = card.querySelector("p").textContent;
-  const ingredients = card.dataset.search || "";
-  const searchableText = (
-    title + " " + description + " " + ingredients
-  ).toLowerCase();
-  const matchesCategory =
-    activeCategory === "all" ||
-    category === activeCategory;
-  const matchesSearch =
-    searchableText.includes(searchText);
-  return matchesCategory && matchesSearch;
-});
-// SORTING
-const sortValue = sortSelect
-  ? sortSelect.value
-  : "newest";
-recipes.sort(function (a, b) {
-  const titleA = a.querySelector("h3").textContent.trim();
-  const titleB = b.querySelector("h3").textContent.trim();
-  const dataA = recipeData[titleA] || {};
-  const dataB = recipeData[titleB] || {};
-  if (sortValue === "popular") {
-    return (dataB.popularity || 0) -
-           (dataA.popularity || 0);
+  if (allRecipes.length === 0) {
+    return;
   }
-  return new Date(dataB.date || 0) -
-         new Date(dataA.date || 0);
-});
-return recipes;
 
-}
+  const recipeData = {
+    "Authentic Chicken Biryani": { date: "2026-11-29", popularity: 95 },
+    "Creamy Garlic Pasta": { date: "2026-11-27", popularity: 82 },
+    "Classic Cheese Burger": { date: "2026-11-25", popularity: 90 },
+    "Delicious Cream Dessert": { date: "2026-11-28", popularity: 75 },
+    "Fresh Garden Salad": { date: "2026-11-26", popularity: 68 },
+    "Asian Style Grilled Platter": { date: "2026-11-24", popularity: 88 }
+  };
 
-// =====================================
-// DISPLAY RECIPES
-// =====================================
+  let activeCategory = "all";
+  let currentLimit = 6;
+  const recipesPerLoad = 6;
 
-function displayRecipes() {
+  function getFilteredRecipes() {
+    const searchText = searchInput
+      ? searchInput.value.toLowerCase().trim()
+      : "";
 
-const recipes = getFilteredRecipes();
-recipeGrid.innerHTML = "";
-const visibleRecipes = recipes.slice(0, currentLimit);
-visibleRecipes.forEach(function (card) {
-  recipeGrid.appendChild(card);
-});
-// NO RESULTS MESSAGE
-if (noResults) {
-  noResults.style.display =
-    recipes.length === 0 ? "block" : "none";
-}
-// LOAD MORE BUTTON
-if (loadMoreButton) {
-  loadMoreButton.style.display =
-    recipes.length > currentLimit
-      ? "inline-block"
-      : "none";
-}
+    const filteredRecipes = allRecipes.filter(function (card) {
+      const category = card.dataset.category || "";
+      const titleElement = card.querySelector("h3");
+      const descriptionElement = card.querySelector("p");
 
-}
+      const title = titleElement
+        ? titleElement.textContent.trim()
+        : "";
 
-// =====================================
-// SEARCH
-// =====================================
+      const description = descriptionElement
+        ? descriptionElement.textContent
+        : "";
 
-if (searchForm) {
+      const ingredients = card.dataset.search || "";
 
-searchForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  currentLimit = recipesPerLoad;
-  displayRecipes();
-});
+      const searchableText = (
+        title + " " + description + " " + ingredients
+      ).toLowerCase();
 
-}
+      const matchesCategory =
+        activeCategory === "all" || category === activeCategory;
 
-if (searchInput) {
+      const matchesSearch = searchableText.includes(searchText);
 
-searchInput.addEventListener("input", function () {
-  currentLimit = recipesPerLoad;
-  displayRecipes();
-});
+      return matchesCategory && matchesSearch;
+    });
 
-}
+    const sortValue = sortSelect ? sortSelect.value : "newest";
 
-// =====================================
-// CATEGORY FILTERS
-// =====================================
+    filteredRecipes.sort(function (cardA, cardB) {
+      const titleA = cardA.querySelector("h3").textContent.trim();
+      const titleB = cardB.querySelector("h3").textContent.trim();
 
-categoryButtons.forEach(function (button) {
+      const dataA = recipeData[titleA] || {};
+      const dataB = recipeData[titleB] || {};
 
-button.addEventListener("click", function () {
-  categoryButtons.forEach(function (btn) {
-    btn.classList.remove("selected");
+      if (sortValue === "popular") {
+        return (dataB.popularity || 0) - (dataA.popularity || 0);
+      }
+
+      return new Date(dataB.date || 0) - new Date(dataA.date || 0);
+    });
+
+    return filteredRecipes;
+  }
+
+  function displayRecipes() {
+    const recipes = getFilteredRecipes();
+    const visibleRecipes = recipes.slice(0, currentLimit);
+
+    recipeGrid.innerHTML = "";
+
+    visibleRecipes.forEach(function (card) {
+      recipeGrid.appendChild(card);
+    });
+
+    if (noResults) {
+      noResults.style.display =
+        recipes.length === 0 ? "block" : "none";
+    }
+
+    if (loadMoreButton) {
+      loadMoreButton.style.display =
+        recipes.length > currentLimit ? "inline-block" : "none";
+    }
+  }
+
+  // Make recipe cards clickable.
+  allRecipes.forEach(function (card) {
+    card.style.cursor = "pointer";
+    card.setAttribute("role", "link");
+    card.setAttribute("tabindex", "0");
+
+    card.setAttribute(
+      "aria-label",
+      "Open " + card.querySelector("h3").textContent.trim()
+    );
+
+    card.addEventListener("click", function (event) {
+      if (event.target.closest("a, button, input, select, textarea")) {
+        return;
+      }
+
+      window.location.href = "recipe.html";
+    });
+
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        window.location.href = "recipe.html";
+      }
+    });
   });
-  button.classList.add("selected");
-  activeCategory = button.dataset.filter;
-  currentLimit = recipesPerLoad;
+
+  // Search when the form is submitted.
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      currentLimit = recipesPerLoad;
+      displayRecipes();
+    });
+  }
+
+  // Update results while typing.
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      currentLimit = recipesPerLoad;
+      displayRecipes();
+    });
+  }
+
+  // Category filters.
+  categoryButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeCategory = button.dataset.filter || "all";
+
+      categoryButtons.forEach(function (categoryButton) {
+        categoryButton.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+
+      currentLimit = recipesPerLoad;
+      displayRecipes();
+    });
+  });
+
+  // Sorting.
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function () {
+      currentLimit = recipesPerLoad;
+      displayRecipes();
+    });
+  }
+
+  // Load more recipes.
+  if (loadMoreButton) {
+    loadMoreButton.addEventListener("click", function () {
+      currentLimit += recipesPerLoad;
+      displayRecipes();
+    });
+  }
+
+  // Display recipes when the page first loads.
   displayRecipes();
-});
-
-});
-
-// =====================================
-// SORTING
-// =====================================
-
-if (sortSelect) {
-
-sortSelect.addEventListener("change", function () {
-  currentLimit = recipesPerLoad;
-  displayRecipes();
-});
-
-}
-
-// =====================================
-// LOAD MORE
-// =====================================
-
-if (loadMoreButton) {
-
-loadMoreButton.addEventListener("click", function () {
-  currentLimit += recipesPerLoad;
-  displayRecipes();
-});
-
-}
-
-// =====================================
-// INITIAL DISPLAY
-// =====================================
-
-displayRecipes();
-
 });
