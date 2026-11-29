@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yumiverse — A Universe of Flavours</title>
+<meta name="description" content="Discover amazing recipes, explore flavours and share your cooking creations with the Yumiverse community.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        YUMIVERSE<span>.</span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="explore.html">RECIPES</a>
+        <a href="community.html">COMMUNITY</a>
+        <a href="about.html">ABOUT</a>
+    </nav>
+    <a href="signup.html" class="nav-button">
+        JOIN OUR COMMUNITY ↗
+    </a>
+</header>
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                COOK<br>
+                BEYOND<br>
+                LIMITS.
+            </h1>
+        </div>
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000"
+                alt="Delicious gourmet burger"
+            >
+        </div>
+    </section>
+    <!-- HERO TAGLINE -->
+    <section class="tagline">
+        <h2>
+            WHERE EVERY FLAVOUR<br>
+            TELLS A STORY.
+        </h2>
+    </section>
+    <!-- SEARCH & EXPLORE SECTION -->
+    <section class="explore-search" id="explore">
+        <div class="explore-search-content">
+            <span class="section-label">DISCOVER SOMETHING DELICIOUS</span>
+            <h2>
+                WHAT ARE YOU <span>CRAVING?</span>
+            </h2>
+            <p>
+                Explore a universe of flavours, recipes and culinary inspiration.
+            </p>
+            <form class="search-container" action="explore.html" method="GET">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search recipes, ingredients..."
+                    aria-label="Search recipes and ingredients"
+                >
+                <button type="submit">
+                    EXPLORE →
+                </button>
+            </form>
+            <div class="search-suggestions">
+                <span>POPULAR:</span>
+                <a href="explore.html?category=Chicken">Chicken</a>
+                <a href="explore.html?category=Pasta">Pasta</a>
+                <a href="explore.html?category=Biryani">Biryani</a>
+                <a href="explore.html?category=Desserts">Desserts</a>
+            </div>
+        </div>
+    </section>
+    <!-- POPULAR CATEGORIES SECTION -->
+    <section class="popular-categories" id="categories">
+        <div class="categories-header">
+            <div>
+                <span class="section-label">EXPLORE THE POSSIBILITIES</span>
+                <h2>FIND YOUR <span>FLAVOUR.</span></h2>
+                <p>From everyday comfort food to something extraordinary.</p>
+            </div>
+            <span class="category-count">EXPLORE OUR COLLECTION</span>
+        </div>
+        <div class="categories-grid">
+            <a href="explore.html?category=Indian" class="category-card">
+                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700" alt="Indian cuisine">
+                <div class="category-overlay">
+                    <span>01</span>
+                    <h3>INDIAN</h3>
+                    <p>Rich spices. Bold flavours.</p>
+                </div>
+            </a>
+            <a href="explore.html?category=Italian" class="category-card">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700" alt="Italian pasta">
+                <div class="category-overlay">
+                    <span>02</span>
+                    <h3>ITALIAN</h3>
+                    <p>A taste of tradition.</p>
+                </div>
+            </a>
+            <a href="explore.html?category=Asian" class="category-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700" alt="Asian cuisine">
+                <div class="category-overlay">
+                    <span>03</span>
+                    <h3>ASIAN</h3>
+                    <p>Discover the extraordinary.</p>
+                </div>
+            </a>
+            <a href="explore.html?category=Desserts" class="category-card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Desserts">
+                <div class="category-overlay">
+                    <span>04</span>
+                    <h3>DESSERTS</h3>
+                    <p>A little sweetness goes far.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    <!-- TRENDING RECIPES SECTION -->
+    <section class="trending-recipes" id="trending">
+        <div class="trending-header">
+            <div>
+                <span class="section-label">THE COMMUNITY'S FAVOURITES</span>
+                <h2>TRENDING <span>NOW.</span></h2>
+                <p>Recipes everyone's talking about. What's cooking?</p>
+            </div>
+            <a href="explore.html" class="view-all-recipes">
+                EXPLORE ALL RECIPES →
+            </a>
+        </div>
+        <div class="trending-grid">
+            <a href="recipe.html" class="trending-card">
+                <div class="trending-image">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900" alt="Chicken biryani">
+                    <span class="trending-badge">TRENDING #01</span>
+                </div>
+                <div class="trending-info">
+                    <span class="recipe-category">INDIAN · MAIN COURSE</span>
+                    <h3>Authentic Chicken Biryani</h3>
+                    <p>Aromatic rice layered with spices and perfectly cooked chicken.</p>
+                    <div class="recipe-meta">
+                        <span>◷ 50 MIN</span>
+                        <span>● MEDIUM</span>
+                    </div>
+                </div>
+            </a>
+            <a href="recipe.html" class="trending-card">
+                <div class="trending-image">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900" alt="Italian pasta">
+                    <span class="trending-badge">TRENDING #02</span>
+                </div>
+                <div class="trending-info">
+                    <span class="recipe-category">ITALIAN · MAIN COURSE</span>
+                    <h3>Creamy Garlic Pasta</h3>
+                    <p>Silky, creamy pasta infused with garlic and delicious herbs.</p>
+                    <div class="recipe-meta">
+                        <span>◷ 25 MIN</span>
+                        <span>● EASY</span>
+                    </div>
+                </div>
+            </a>
+            <a href="recipe.html" class="trending-card">
+                <div class="trending-image">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900" alt="Classic burger">
+                    <span class="trending-badge">TRENDING #03</span>
+                </div>
+                <div class="trending-info">
+                    <span class="recipe-category">AMERICAN · SNACKS</span>
+                    <h3>The Ultimate Classic Burger</h3>
+                    <p>Juicy, flavourful and stacked with all your favourite toppings.</p>
+                    <div class="recipe-meta">
+                        <span>◷ 30 MIN</span>
+                        <span>● EASY</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+    <!-- COMMUNITY RECIPES SECTION -->
+    <section class="community-recipes" id="community-recipes">
+        <div class="community-recipes-header">
+            <div>
+                <span class="section-label">FRESH FROM OUR COMMUNITY</span>
+                <h2>MADE BY <span>FOOD LOVERS.</span></h2>
+                <p>Discover the latest creations shared by our community.</p>
+            </div>
+            <a href="community.html" class="community-view-all">
+                VIEW COMMUNITY →
+            </a>
+        </div>
+        <div class="community-recipes-grid">
+            <a href="recipe.html" class="community-recipe-card">
+                <div class="community-recipe-image">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900" alt="Fresh healthy salad">
+                    <span>NEW RECIPE</span>
+                </div>
+                <div class="community-recipe-info">
+                    <span class="recipe-category">HEALTHY · LUNCH</span>
+                    <h3>Fresh Garden Salad</h3>
+                    <div class="community-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <strong>Alex Morgan</strong>
+                            <small>Community Creator</small>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="recipe.html" class="community-recipe-card">
+                <div class="community-recipe-image">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900" alt="Homemade pizza">
+                    <span>NEW RECIPE</span>
+                </div>
+                <div class="community-recipe-info">
+                    <span class="recipe-category">ITALIAN · DINNER</span>
+                    <h3>Homemade Cheese Pizza</h3>
+                    <div class="community-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <strong>Sam Wilson</strong>
+                            <small>Community Creator</small>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="recipe.html" class="community-recipe-card">
+                <div class="community-recipe-image">
+                    <img src="https://images.unsplash.com/photo-1551024507-9f5c2e8b1a3f?w=900" alt="Delicious donuts">
+                    <span>NEW RECIPE</span>
+                </div>
+                <div class="community-recipe-info">
+                    <span class="recipe-category">DESSERTS · SWEETS</span>
+                    <h3>Classic Glazed Donuts</h3>
+                    <div class="community-author">
+                        <div class="author-avatar">J</div>
+                        <div>
+                            <strong>Jamie Parker</strong>
+                            <small>Community Creator</small>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+    <!-- FEATURED CREATORS SECTION -->
+    <section class="featured-creators" id="creators">
+        <div class="creators-header">
+            <div>
+                <span class="section-label">MEET THE PEOPLE BEHIND THE FLAVOURS</span>
+                <h2>THE CREATIVE <span>MINDS.</span></h2>
+                <p>Meet the food lovers making Yumiverse more delicious.</p>
+            </div>
+            <a href="community.html" class="creators-view-all">
+                MEET OUR COMMUNITY →
+            </a>
+        </div>
+        <div class="creators-grid">
+            <article class="creator-card">
+                <div class="creator-number">01</div>
+                <div class="creator-avatar creator-avatar-one">A</div>
+                <h3>Alex Morgan</h3>
+                <span class="creator-speciality">EXPERIMENTAL COOK</span>
+                <p>Turning everyday ingredients into extraordinary dishes.</p>
+                <div class="creator-stats">
+                    <span><strong>24</strong> RECIPES</span>
+                    <span><strong>1.2K</strong> FOLLOWERS</span>
+                </div>
+            </article>
+            <article class="creator-card">
+                <div class="creator-number">02</div>
+                <div class="creator-avatar creator-avatar-two">S</div>
+                <h3>Sarah Williams</h3>
+                <span class="creator-speciality">BAKING ENTHUSIAST</span>
+                <p>Creating sweet memories, one dessert at a time.</p>
+                <div class="creator-stats">
+                    <span><strong>18</strong> RECIPES</span>
+                    <span><strong>980</strong> FOLLOWERS</span>
+                </div>
+            </article>
+            <article class="creator-card">
+                <div class="creator-number">03</div>
+                <div class="creator-avatar creator-avatar-three">R</div>
+                <h3>Ryan Cooper</h3>
+                <span class="creator-speciality">GLOBAL FOOD EXPLORER</span>
+                <p>Bringing flavours from around the world to your kitchen.</p>
+                <div class="creator-stats">
+                    <span><strong>31</strong> RECIPES</span>
+                    <span><strong>2.4K</strong> FOLLOWERS</span>
+                </div>
+            </article>
+        </div>
+    </section>
+    <!-- COMMUNITY PROMOTIONAL SECTION -->
+    <section class="community-promo" id="community">
+        <div class="community-promo-content">
+            <span class="promo-label">MORE THAN JUST RECIPES</span>
+            <h2>
+                YOUR RECIPES.<br>
+                YOUR STORIES.<br>
+                <span>OUR UNIVERSE.</span>
+            </h2>
+            <p>
+                Join a community of food lovers, passionate home cooks
+                and creative minds. Share your creations, discover new
+                flavours and inspire the world.
+            </p>
+            <div class="promo-buttons">
+                <a href="signup.html" class="promo-primary-btn">
+                    JOIN THE COMMUNITY →
+                </a>
+                <a href="explore.html" class="promo-secondary-btn">
+                    EXPLORE RECIPES
+                </a>
+            </div>
+            <div class="promo-stats">
+                <div>
+                    <strong>∞</strong>
+                    <span>FLAVOURS TO DISCOVER</span>
+                </div>
+                <div>
+                    <strong>1</strong>
+                    <span>UNIVERSE OF FOOD</span>
+                </div>
+                <div>
+                    <strong>YOU</strong>
+                    <span>MAKE IT SPECIAL</span>
+                </div>
+            </div>
+        </div>
+        <div class="community-promo-decoration">
+            <div class="promo-circle promo-circle-one"></div>
+            <div class="promo-circle promo-circle-two"></div>
+            <div class="promo-floating-card">
+                <span>✦</span>
+                <strong>COOK.</strong>
+                <strong>CREATE.</strong>
+                <strong>CONNECT.</strong>
+                <small>WELCOME TO YUMIVERSE</small>
+            </div>
+        </div>
+    </section>
+    <!-- RECIPE COLLECTION -->
+    <section class="recipes-section" id="recipes">
+        <div class="recipe-grid">
+            <a href="recipe.html" class="recipe-card">
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/4/40/Chicken_biryani_rice.jpg"
+                    alt="Chicken biryani"
+                >
+                <div class="recipe-info">
+                    <span>INDIAN CUISINE</span>
+                    <h3>Royal Chicken Biryani</h3>
+                    <p>45 MIN · MEDIUM</p>
+                </div>
+            </a>
+            <a href="recipe.html" class="recipe-card">
+                <img
+                    src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600"
+                    alt="Italian pasta"
+                >
+                <div class="recipe-info">
+                    <span>ITALIAN CUISINE</span>
+                    <h3>Creamy Alfredo Pasta</h3>
+                    <p>25 MIN · EASY</p>
+                </div>
+            </a>
+            <a href="recipe.html" class="recipe-card">
+                <img
+                    src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600"
+                    alt="Japanese ramen"
+                >
+                <div class="recipe-info">
+                    <span>JAPANESE CUISINE</span>
+                    <h3>Japanese Ramen</h3>
+                    <p>35 MIN · MEDIUM</p>
+                </div>
+            </a>
+            <a href="recipe.html" class="recipe-card">
+                <img
+                    src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"
+                    alt="Butter chicken"
+                >
+                <div class="recipe-info">
+                    <span>INDIAN CUISINE</span>
+                    <h3>Butter Chicken</h3>
+                    <p>40 MIN · MEDIUM</p>
+                </div>
+            </a>
+            <a href="recipe.html" class="recipe-card">
+                <img
+                    src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"
+                    alt="Fresh salad"
+                >
+                <div class="recipe-info">
+                    <span>HEALTHY FOOD</span>
+                    <h3>Fresh Garden Bowl</h3>
+                    <p>20 MIN · EASY</p>
+                </div>
+            </a>
+            <a href="recipe.html" class="recipe-card">
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+                    alt="Chocolate cake"
+                >
+                <div class="recipe-info">
+                    <span>DESSERTS</span>
+                    <h3>Chocolate Celebration Cake</h3>
+                    <p>50 MIN · MEDIUM</p>
+                </div>
+            </a>
+        </div>
+        <div class="menu-link">
+            <a href="explore.html">EXPLORE ALL RECIPES ↗</a>
+        </div>
+    </section>
+    <!-- FEATURED FOOD PANELS -->
+    <section class="food-panels">
+        <article class="food-panel">
+            <img
+                src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=1000"
+                alt="Crispy golden fries"
+            >
+            <div class="panel-label">
+                <h3>GOOD FOOD.<br>GREAT MOMENTS.</h3>
+                <a href="explore.html">DISCOVER RECIPES ↗</a>
+            </div>
+        </article>
+        <article class="food-panel">
+            <img
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1000"
+                alt="Delicious grilled food"
+            >
+            <div class="panel-label">
+                <h3>MADE TO BE<br>SHARED.</h3>
+                <a href="community.html">JOIN THE COMMUNITY ↗</a>
+            </div>
+        </article>
+    </section>
+    <!-- COMMUNITY HIGHLIGHT SECTION -->
+    <section class="community-section" id="community-highlight">
+        <h2>
+            SHARE YOUR<br>
+            LOVE FOR FOOD.
+        </h2>
+        <p>
+            Got a recipe worth sharing?
+            Become a part of our growing food community.
+        </p>
+        <a href="signup.html" class="community-button">
+            GET STARTED ↗
+        </a>
+        <div class="community-images">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300" alt="Healthy food">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=300" alt="Fresh salad">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300" alt="Food bowl">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300" alt="Dinner">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300" alt="Fresh vegetables">
+        </div>
+    </section>
+</main>
+<!-- YUMIVERSE FOOTER -->
+<footer class="yumiverse-footer">
+    <div class="footer-main">
+        <div class="footer-brand">
+            <h2>YUMIVERSE<span>.</span></h2>
+            <p>
+                A Universe of Flavours.
+                Discover recipes, share your creations
+                and explore the endless world of food.
+            </p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">PI</a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h3>EXPLORE</h3>
+            <a href="explore.html">Discover Recipes</a>
+            <a href="explore.html">Categories</a>
+            <a href="explore.html">Trending Recipes</a>
+            <a href="community.html">Featured Creators</a>
+        </div>
+        <div class="footer-links">
+            <h3>COMMUNITY</h3>
+            <a href="community.html">Join Yumiverse</a>
+            <a href="community.html">Community Recipes</a>
+            <a href="signup.html">Create Account</a>
+            <a href="login.html">Login</a>
+        </div>
+        <div class="footer-links">
+            <h3>YUMIVERSE</h3>
+            <a href="about.html">About Us</a>
+            <a href="about.html">Contact</a>
+            <a href="about.html">Privacy Policy</a>
+            <a href="about.html">Terms & Conditions</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 YUMIVERSE. ALL RIGHTS RESERVED.</p>
+        <span>
+            MADE WITH ♥ FOR FOOD LOVERS.
+            <br>
+            ~AizenAFK AKA RONIII
+        </span>
+    </div>
+</footer>
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+</body>
+</html>

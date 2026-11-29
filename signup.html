@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Yumiverse</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">YUMIVERSE<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="community.html">Community</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <a href="login.html" class="nav-button">Log In ↗</a>
+  </nav>
+
+
+  <!-- SIGNUP CONTAINER -->
+  <main class="auth-container">
+
+    <!-- LEFT VISUAL -->
+    <section class="auth-visual">
+
+      <div class="auth-visual-content">
+        <span class="section-label">JOIN THE COMMUNITY</span>
+
+        <h1>YOUR<br>STORY.<br><span>YOUR FLAVOUR.</span></h1>
+
+        <p>
+          Create your account, share your favourite
+          recipes and discover a universe of flavours.
+        </p>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1200"
+        alt="Food preparation in a kitchen">
+
+    </section>
+
+
+    <!-- RIGHT FORM -->
+    <section class="auth-form-section">
+
+      <div class="auth-form-box">
+
+        <span class="section-label">BECOME A MEMBER</span>
+
+        <h2>CREATE<br>ACCOUNT.</h2>
+
+        <p class="auth-subtitle">
+          Your place in the Yumiverse starts here.
+        </p>
+
+
+        <form id="signupForm">
+
+          <label for="fullName">FULL NAME</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            required>
+
+
+          <label for="username">USERNAME</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Choose a username"
+            required>
+
+
+          <label for="signupEmail">EMAIL ADDRESS</label>
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="you@example.com"
+            required>
+
+
+          <label for="signupPassword">PASSWORD</label>
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Create a password"
+            required
+            minlength="8">
+
+
+          <label for="confirmPassword">CONFIRM PASSWORD</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Enter your password again"
+            required
+            minlength="8">
+
+
+          <button type="submit" class="auth-submit-btn">
+            CREATE ACCOUNT ↗
+          </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="login.html">Log in</a>
+        </p>
+
+        <a href="index.html" class="back-home">
+          ← Back to homepage
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="auth-footer">
+    <p>© 2026 YUMIVERSE. ALL RIGHTS RESERVED.</p>
+    <p>A UNIVERSE OF FLAVOURS.</p>
+  </footer>
+
+</body>
+</html>

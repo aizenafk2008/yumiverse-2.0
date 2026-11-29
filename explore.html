@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Recipes | Yumiverse</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="explore-page">
+  <!-- NAVIGATION -->
+  <header class="explore-navbar">
+<a href="index.html" class="explore-logo">
+  YUMIVERSE<span>.</span>
+</a>
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="explore.html" class="active">EXPLORE</a>
+  <a href="community.html">COMMUNITY</a>
+  <a href="index.html#creators">CREATORS</a>
+</nav>
+<a href="signup.html" class="explore-join">
+  JOIN US →
+</a>
+  </header>
+  <!-- PAGE HERO -->
+  <section class="explore-hero">
+<span>YOUR NEXT FAVOURITE DISH STARTS HERE</span>
+<h1>
+  EXPLORE THE<br>
+  <span>UNIVERSE OF FLAVOURS.</span>
+</h1>
+<p>
+  Discover delicious recipes, explore new cuisines
+  and find inspiration for your next meal.
+</p>
+<!-- SEARCH -->
+<form class="explore-search-box" id="exploreSearchForm">
+  <span>⌕</span>
+  <input
+    type="text"
+    id="recipeSearch"
+    placeholder="Search recipes, ingredients..."
+    aria-label="Search recipes"
+  >
+  <button type="submit">SEARCH →</button>
+</form>
+  </section>
+  <!-- RECIPE EXPLORER -->
+  <main class="explore-main">
+<div class="explore-heading">
+  <div>
+    <span class="section-label">THE RECIPE COLLECTION</span>
+    <h2>FIND YOUR NEXT <span>FAVOURITE.</span></h2>
+  </div>
+  <div class="explore-heading-right">
+    <p>DISCOVER. COOK. REPEAT.</p>
+    <div class="explore-sort-container">
+      <label for="recipeSort">SORT BY:</label>
+      <select id="recipeSort">
+        <option value="newest">Newest First</option>
+        <option value="popular">Most Popular</option>
+      </select>
+    </div>
+  </div>
+</div>
+<!-- CATEGORY FILTERS -->
+<div class="explore-categories">
+  <button class="selected" type="button" data-filter="all">
+    ALL RECIPES
+  </button>
+  <button type="button" data-filter="indian">
+    INDIAN
+  </button>
+  <button type="button" data-filter="italian">
+    ITALIAN
+  </button>
+  <button type="button" data-filter="asian">
+    ASIAN
+  </button>
+  <button type="button" data-filter="desserts">
+    DESSERTS
+  </button>
+  <button type="button" data-filter="snacks">
+    SNACKS
+  </button>
+</div>
+<!-- RECIPE GRID -->
+<div class="explore-recipe-grid" id="exploreRecipeGrid">
+  <!-- RECIPE 1: CHICKEN BIRYANI -->
+  <article
+    class="explore-recipe-card"
+    data-category="indian"
+    data-search="chicken biryani rice chicken basmati spices onion yogurt">
+    <div class="explore-card-image">
+      <img
+        src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800"
+        alt="Chicken biryani"
+      >
+      <span>INDIAN</span>
+    </div>
+    <div class="explore-card-info">
+      <small>MAIN COURSE</small>
+      <h3>Authentic Chicken Biryani</h3>
+      <p>Aromatic rice layered with delicious spices.</p>
+      <div class="explore-card-meta">
+        <span>◷ 50 MIN</span>
+        <span>MEDIUM</span>
+      </div>
+    </div>
+  </article>
+  <!-- RECIPE 2: CREAMY GARLIC PASTA -->
+  <article
+    class="explore-recipe-card"
+    data-category="italian"
+    data-search="creamy garlic pasta noodles cheese cream herbs butter">
+    <div class="explore-card-image">
+      <img
+        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800"
+        alt="Creamy pasta"
+      >
+      <span>ITALIAN</span>
+    </div>
+    <div class="explore-card-info">
+      <small>MAIN COURSE</small>
+      <h3>Creamy Garlic Pasta</h3>
+      <p>A delicious combination of garlic and herbs.</p>
+      <div class="explore-card-meta">
+        <span>◷ 25 MIN</span>
+        <span>EASY</span>
+      </div>
+    </div>
+  </article>
+  <!-- RECIPE 3: CHEESE BURGER -->
+  <article
+    class="explore-recipe-card"
+    data-category="snacks"
+    data-search="classic cheese burger bun chicken cheese lettuce tomato">
+    <div class="explore-card-image">
+      <img
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+        alt="Classic burger"
+      >
+      <span>SNACKS</span>
+    </div>
+    <div class="explore-card-info">
+      <small>SNACKS</small>
+      <h3>Classic Cheese Burger</h3>
+      <p>Juicy, flavourful and packed with toppings.</p>
+      <div class="explore-card-meta">
+        <span>◷ 30 MIN</span>
+        <span>EASY</span>
+      </div>
+    </div>
+  </article>
+  <!-- RECIPE 4: CREAM DESSERT -->
+  <article
+    class="explore-recipe-card"
+    data-category="desserts"
+    data-search="cream dessert sweet milk sugar cream vanilla">
+    <div class="explore-card-image">
+      <img
+        src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"
+        alt="Sweet dessert"
+      >
+      <span>DESSERTS</span>
+    </div>
+    <div class="explore-card-info">
+      <small>SWEETS</small>
+      <h3>Delicious Cream Dessert</h3>
+      <p>A sweet treat for every special occasion.</p>
+      <div class="explore-card-meta">
+        <span>◷ 35 MIN</span>
+        <span>EASY</span>
+      </div>
+    </div>
+  </article>
+  <!-- RECIPE 5: GARDEN SALAD -->
+  <article
+    class="explore-recipe-card"
+    data-category="healthy"
+    data-search="fresh garden salad vegetables lettuce tomato cucumber healthy">
+    <div class="explore-card-image">
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+        alt="Fresh salad"
+      >
+      <span>HEALTHY</span>
+    </div>
+    <div class="explore-card-info">
+      <small>LIGHT MEALS</small>
+      <h3>Fresh Garden Salad</h3>
+      <p>Fresh ingredients in every delicious bite.</p>
+      <div class="explore-card-meta">
+        <span>◷ 15 MIN</span>
+        <span>EASY</span>
+      </div>
+    </div>
+  </article>
+  <!-- RECIPE 6: ASIAN GRILLED PLATTER -->
+  <article
+    class="explore-recipe-card"
+    data-category="asian"
+    data-search="asian grilled platter chicken vegetables sauce spices">
+    <div class="explore-card-image">
+      <img
+        src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800"
+        alt="Grilled food"
+      >
+      <span>ASIAN</span>
+    </div>
+    <div class="explore-card-info">
+      <small>MAIN COURSE</small>
+      <h3>Asian Style Grilled Platter</h3>
+      <p>Bold flavours inspired by Asian cuisine.</p>
+      <div class="explore-card-meta">
+        <span>◷ 40 MIN</span>
+        <span>MEDIUM</span>
+      </div>
+    </div>
+  </article>
+</div>
+<!-- NO RESULTS MESSAGE -->
+<p
+  id="exploreNoResults"
+  style="display: none; text-align: center; padding: 40px 0;">
+  No recipes found. Try another search!
+</p>
+<!-- LOAD MORE -->
+<div class="explore-load-more">
+  <button type="button" id="loadMoreRecipes">
+    LOAD MORE RECIPES ↓
+  </button>
+</div>
+  </main>
+  <!-- FOOTER -->
+  <footer class="explore-footer">
+<a href="index.html" class="explore-logo">
+  YUMIVERSE<span>.</span>
+</a>
+<p>A Universe of Flavours.</p>
+<span>© 2026 YUMIVERSE. ALL RIGHTS RESERVED.</span>
+  </footer>
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>

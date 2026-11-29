@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Yumiverse</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">YUMIVERSE<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="community.html">Community</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <a href="signup.html" class="nav-button">Create Account ↗</a>
+  </nav>
+
+
+  <main class="auth-container">
+
+    <section class="auth-visual">
+      <div class="auth-visual-content">
+        <span class="section-label">WELCOME BACK</span>
+
+        <h1>YOUR<br>UNIVERSE<br><span>AWAITS.</span></h1>
+
+        <p>
+          Your favourite flavours, inspiring creators
+          and a world of recipes are just one login away.
+        </p>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1200"
+        alt="Beautiful cooking space">
+    </section>
+
+
+    <section class="auth-form-section">
+
+      <div class="auth-form-box">
+
+        <span class="section-label">MEMBER ACCESS</span>
+
+        <h2>WELCOME<br>BACK.</h2>
+
+        <p class="auth-subtitle">
+          Log in to continue your Yumiverse journey.
+        </p>
+
+        <form id="loginForm">
+
+          <label for="loginEmail">EMAIL ADDRESS</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="you@example.com"
+            required>
+
+          <label for="loginPassword">PASSWORD</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required>
+
+          <div class="auth-extra">
+            <label class="remember-label">
+              <input type="checkbox" id="rememberMe">
+              Remember me
+            </label>
+
+            <a href="#" class="forgot-password">
+              Forgot password?
+            </a>
+          </div>
+
+          <button type="submit" class="auth-submit-btn">
+            LOG IN ↗
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+          New to Yumiverse?
+          <a href="signup.html">Create an account</a>
+        </p>
+
+        <a href="index.html" class="back-home">
+          ← Back to homepage
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="auth-footer">
+    <p>© 2026 YUMIVERSE. ALL RIGHTS RESERVED.</p>
+    <p>A UNIVERSE OF FLAVOURS.</p>
+  </footer>
+
+</body>
+</html>
