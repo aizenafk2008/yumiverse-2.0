@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supabase Connection Test</title>
+</head>
+<body>
+  <h2>Yumiverse - Supabase Test</h2>
+  <p id="status">Checking connection...</p>
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+    const status = document.getElementById("status");
+    async function testConnection() {
+      try {
+        const response = await fetch(
+          supabase.supabaseUrl + "/auth/v1/settings",
+          {
+            method: "GET",
+            headers: {
+              apikey: supabase.supabaseKey
+            }
+          }
+        );
+        if (response.ok) {
+          status.textContent = "SUCCESS: Supabase connection is working!";
+        } else {
+          status.textContent =
+            "Connection responded, but returned status: " + response.status;
+        }
+      } catch (error) {
+        status.textContent = "Connection failed: " + error.message;
+      }
+    }
+    testConnection();
+  </script>
+</body>
+</html>
