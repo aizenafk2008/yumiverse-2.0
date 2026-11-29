@@ -1,0 +1,594 @@
+/* ==============================
+   YUMIVERSE 2.0
+   MAIN DESIGN SYSTEM
+================================ */
+
+:root {
+    --burgundy: #790d08;
+    --burgundy-dark: #5c0805;
+    --cream: #fff1d5;
+    --orange: #ff9e16;
+    --green: #003629;
+    --white: #ffffff;
+    --text-dark: #27130f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--burgundy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   NAVIGATION
+================================ */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 25px;
+    color: var(--white);
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span,
+.footer-brand span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-button {
+    padding: 13px 23px;
+    background: var(--cream);
+    color: var(--burgundy-dark);
+    border-radius: 40px;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+    transition: 0.25s;
+}
+
+.nav-button:hover {
+    background: var(--orange);
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.hero {
+    min-height: 490px;
+    padding: 65px 7% 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.hero-content {
+    flex: 1;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(75px, 10vw, 145px);
+    line-height: 0.78;
+    letter-spacing: -8px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 570px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* ==============================
+   TAGLINE
+================================ */
+
+.tagline {
+    padding: 45px 7% 75px;
+}
+
+.tagline h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+}
+
+
+/* ==============================
+   RECIPE COLLECTION
+================================ */
+
+.recipes-section {
+    padding: 35px 7% 85px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.recipe-card {
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow: hidden;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px #26030045;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    display: block;
+}
+
+.recipe-info {
+    padding: 20px;
+}
+
+.recipe-info span {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #a23b24;
+}
+
+.recipe-info h3 {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 9px 0;
+    line-height: 1.2;
+}
+
+.recipe-info p {
+    font-size: 10px;
+    font-weight: 900;
+    color: #806b5d;
+    letter-spacing: 0.5px;
+}
+
+.menu-link {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.menu-link a {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 900;
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 6px;
+}
+
+
+/* ==============================
+   FOOD PANELS
+================================ */
+
+.food-panels {
+    padding: 0 7% 85px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.food-panel {
+    height: 370px;
+    position: relative;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.food-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.food-panel:hover img {
+    transform: scale(1.06);
+}
+
+.panel-label {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    background: #190b08e8;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.panel-label h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.panel-label a {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+
+/* ==============================
+   COMMUNITY SECTION
+================================ */
+
+.community-section {
+    margin: 0 5% 30px;
+    padding: 75px 25px 40px;
+    background: var(--orange);
+    color: var(--text-dark);
+    text-align: center;
+    border-radius: 14px;
+}
+
+.community-section h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 0.9;
+    letter-spacing: -3px;
+}
+
+.community-section p {
+    max-width: 470px;
+    margin: 23px auto;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.community-button {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--burgundy-dark);
+    padding: 16px 28px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 900;
+    transition: 0.3s;
+}
+
+.community-button:hover {
+    transform: translateY(-4px);
+    background: white;
+}
+
+.community-images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 50px;
+}
+
+.community-images img {
+    width: 125px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+    background: var(--green);
+    padding: 65px 7% 25px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-brand h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 27px;
+}
+
+.footer-brand p {
+    color: #c7d7d0;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-column h3 {
+    font-size: 11px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.footer-column a {
+    color: #c7d7d0;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid #ffffff30;
+    padding-top: 22px;
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #c7d7d0;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero h1 {
+        font-size: 85px;
+        letter-spacing: -5px;
+    }
+
+    .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recipes-section,
+    .food-panels {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 22px 5%;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-button {
+        padding: 11px 15px;
+        font-size: 9px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        order: 3;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 60px 5% 35px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 16vw, 100px);
+        letter-spacing: -5px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 260px;
+    }
+
+    .tagline {
+        padding: 35px 5% 55px;
+    }
+
+    .recipes-section {
+        padding: 25px 5% 60px;
+    }
+
+    .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .recipe-card img {
+        height: 135px;
+    }
+
+    .recipe-info {
+        padding: 12px;
+    }
+
+    .recipe-info span {
+        font-size: 8px;
+    }
+
+    .recipe-info h3 {
+        font-size: 14px;
+    }
+
+    .recipe-info p {
+        font-size: 8px;
+    }
+
+    .food-panels {
+        padding: 0 5% 60px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .food-panel {
+        height: 260px;
+    }
+
+    .panel-label {
+        left: 12px;
+        bottom: 12px;
+        padding: 15px;
+    }
+
+    .community-section {
+        margin: 0 3% 20px;
+        padding: 55px 15px 25px;
+    }
+
+    .community-section h2 {
+        letter-spacing: -2px;
+    }
+
+    .community-section p {
+        font-size: 12px;
+    }
+
+    .community-images {
+        gap: 5px;
+        margin-top: 30px;
+    }
+
+    .community-images img {
+        width: 19%;
+        height: 55px;
+        border-radius: 5px;
+    }
+
+    .footer {
+        padding: 45px 6% 20px;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        font-size: 9px;
+    }
+
+}
+
+
+/* ==============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 360px) {
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links a {
+        font-size: 8px;
+    }
+
+}
